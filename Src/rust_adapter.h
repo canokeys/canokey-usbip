@@ -1,7 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 #pragma once
 #include "usb_io.h"
-#include "core.h"
 #include <stdbool.h>
 #define USBD_EP_TYPE_CTRL 0x00
 #define USBD_EP_TYPE_BULK 0x02

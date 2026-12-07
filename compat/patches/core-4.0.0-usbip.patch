@@ -1,0 +1,43 @@
+diff --git a/crates/virtual-card/src/usbip.rs b/crates/virtual-card/src/usbip.rs
+--- a/crates/virtual-card/src/usbip.rs
++++ b/crates/virtual-card/src/usbip.rs
+@@ -2,6 +2,31 @@
+ //! USB/IP enters the same serialized applet runtime as the physical USB device.
+ use super::*;
+ use canokey_ffi::entry::usb;
++
++// The single-threaded USB/IP adapter serializes these calls with the host loop.
++#[unsafe(no_mangle)]
++unsafe extern "C" fn ck_usb_boot_reset() {
++    // SAFETY: The adapter owns the controller and calls this outside the host loop.
++    unsafe { usb::init() };
++}
++
++#[unsafe(no_mangle)]
++unsafe extern "C" fn ck_usb_setup(bytes: *const u8, length: u16) {
++    // SAFETY: The adapter supplies a readable setup packet for this call.
++    unsafe { usb::setup(bytes, length) };
++}
++
++#[unsafe(no_mangle)]
++unsafe extern "C" fn ck_usb_in(endpoint: u8) {
++    // SAFETY: The adapter reports a completed transfer for this endpoint.
++    unsafe { usb::in_event(endpoint) };
++}
++
++#[unsafe(no_mangle)]
++unsafe extern "C" fn ck_usb_out(endpoint: u8, bytes: *const u8, length: u16) -> u8 {
++    // SAFETY: The adapter owns this endpoint and its buffer until the call returns.
++    unsafe { usb::out_event(endpoint, bytes, length) }
++}
+
+ #[unsafe(no_mangle)]
+ unsafe extern "C" fn ck_host_usbip_open(path: *const std::ffi::c_char, touch: u8) -> i32 {
+@@ -35,6 +60,7 @@
+     let _entry = ENTRY.lock().unwrap();
+     // SAFETY: The single-threaded host uses its installed Provider without reentering Core.
+     unsafe {
++        usb::service::<HostProvider>();
+         presence_sample();
+         canokey_ffi::entry::ccid::poll::<HostProvider>();
+         hid::poll::<HostProvider>();

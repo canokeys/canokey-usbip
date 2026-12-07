@@ -14,10 +14,22 @@ static uint32_t rust_deadline;
 static volatile sig_atomic_t rust_touch_requested;
 static uint8_t rust_attached;
 int ck_host_stopping(void) { return 0; }
+#ifdef CANOKEY_RUST_VIRTUAL_CARD
+uint32_t device_get_tick(void) {
+  struct timespec now;
+  if (clock_gettime(CLOCK_MONOTONIC, &now) != 0) abort();
+  return (uint32_t)((uint64_t)now.tv_sec * 1000 + now.tv_nsec / 1000000);
+}
+#endif
 void device_set_timeout(void (*callback)(void), uint16_t milliseconds) {
   rust_timer = callback;
   rust_deadline = device_get_tick() + milliseconds;
 }
+#ifdef CANOKEY_RUST_VIRTUAL_CARD
+void ck_timer_set_timeout(void (*callback)(void), uint16_t milliseconds) {
+  device_set_timeout(milliseconds ? callback : NULL, milliseconds);
+}
+#endif
 void ck_usb_dcd_start(void) {}
 void ck_usb_dcd_enable_irq(void) {}
 void ck_usb_dcd_stop(void) { memset(rust_pending, 0, sizeof(rust_pending)); }

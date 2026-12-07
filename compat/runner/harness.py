@@ -35,6 +35,7 @@ CORE_COMPAT_PATCHES = {
     "e558d5cc6169acca1508238f7b584b8e00f8786d": ("core-3.1.0-fabrication.patch",),
     "cba7ea34c893eb6405620e9f2b562de0c441b1d6": ("core-3.1.0-fabrication.patch",),
     "a349b268e12953dd85169e9649091c4f91ce7c68": ("core-3.1.0-fabrication.patch",),
+    "6ed34c231ae79f75d906dc1e859ef42a78ab06f5": ("core-4.0.0-usbip.patch",),
 }
 CORE_COMPAT_PATCH_SKIP_IF_PRESENT = {
     "core-1.3-legacy-device-sim.patch": Path("virt-card/device-sim.c"),
