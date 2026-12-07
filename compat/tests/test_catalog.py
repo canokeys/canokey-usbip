@@ -41,7 +41,7 @@ class CatalogTests(unittest.TestCase):
             "3.1.0": "e558d5cc6169acca1508238f7b584b8e00f8786d",
             "3.1.1": "cba7ea34c893eb6405620e9f2b562de0c441b1d6",
             "3.1.2": "a349b268e12953dd85169e9649091c4f91ce7c68",
-            "4.0.0": "81972216e4131b5dfd74dac32002a058e8f2ff52",
+            "4.0.0": "6ed34c231ae79f75d906dc1e859ef42a78ab06f5",
         })
 
     def test_1_3_is_the_oldest_supported_firmware(self):

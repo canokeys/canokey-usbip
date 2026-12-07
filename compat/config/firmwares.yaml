@@ -54,7 +54,7 @@
     },
     {
       "id": "4.0.0",
-      "core_commit": "81972216e4131b5dfd74dac32002a058e8f2ff52"
+      "core_commit": "6ed34c231ae79f75d906dc1e859ef42a78ab06f5"
     }
   ],
   "aliases": {
@@ -144,8 +144,8 @@
     },
     {
       "id": "4.0.0",
-      "ref": "81972216e4131b5dfd74dac32002a058e8f2ff52",
-      "verified_sha": "81972216e4131b5dfd74dac32002a058e8f2ff52",
+      "ref": "6ed34c231ae79f75d906dc1e859ef42a78ab06f5",
+      "verified_sha": "6ed34c231ae79f75d906dc1e859ef42a78ab06f5",
       "adapter": "rust-usb-runtime",
       "usb_vid": "20a0",
       "usb_pid": "42d4",
